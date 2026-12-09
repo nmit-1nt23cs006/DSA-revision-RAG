@@ -1,0 +1,6 @@
+yt-dlp[default]>=2025.11.12
+argostranslate>=1.9.6,<2
+sentence-transformers>=3.4,<6
+qdrant-client>=1.15,<1.16
+groq>=0.30,<2
+python-dotenv>=1.0,<2
