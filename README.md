@@ -1,7 +1,5 @@
 # Loopnotes · DSA Revision RAG
 
-![Python](https://img.shields.io/badge/Python-264653?style=flat-square) ![MiniLM](https://img.shields.io/badge/MiniLM-20645D?style=flat-square) ![Qwen 2.5](https://img.shields.io/badge/Qwen%202.5-46576D?style=flat-square)
-
 [Ask a question](https://dsa-revision-rag.vercel.app) · [Python API](web/api/ask.py) · [Index builder](web/scripts/reindex.py) · [Portfolio](https://portfolio-nu-smoky-34.vercel.app)
 
 Find the part of a lecture that explains a data structure or algorithm. Loopnotes retrieves relevant passages, generates a short answer and links back to the corresponding moments on YouTube.
