@@ -1,13 +1,43 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loopnotes • DSA Revision</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f8f3;color:#163c34;font:16px/1.55 system-ui}main,nav{width:min(1060px,91%);margin:auto}nav,.row,form,.actions{display:flex;align-items:center;gap:12px}nav{height:82px;justify-content:space-between}strong{font-size:22px;letter-spacing:-1px}strong i{background:#154c40;color:#ddfd88;padding:4px 9px;border-radius:11px;margin-right:9px}button,a{color:inherit;cursor:pointer;font:inherit}button{border:1px solid #d5dfd8;background:white;border-radius:40px;padding:8px 15px;font-size:14px}button:hover,button.active{background:#dcf49f;color:#123d33}a{text-underline-offset:4px}header{position:relative;padding:44px 5%;background:#10473e;border-radius:26px;color:white;overflow:hidden}svg{position:absolute;right:4%;top:10px;width:30%;max-height:200px}h1{font:normal clamp(40px,5.2vw,70px)/1.03 Georgia;letter-spacing:-2px;margin:16px 0 30px}em{color:#dbf699}small{font:bold 11px/1.5 monospace;letter-spacing:1.4px;text-transform:uppercase;color:#547068}header small{color:#cbdfd7}form{background:white;border-radius:16px;padding:9px;position:relative}input{border:0;min-width:0;width:100%;padding:11px;font:inherit;color:#123d33}form button{background:#d8f48e;border:none;color:#163c34;padding:14px 22px;border-radius:10px;font-weight:bold;white-space:nowrap}.row{flex-wrap:wrap;margin-top:18px}header .row button{color:#fff;background:#ffffff0b;border-color:#ffffff44;font-size:13px}header .row button:hover{background:#ffffff25}.actions{margin:32px 0 20px;flex-wrap:wrap}.actions b{margin-right:auto;font:30px Georgia}#list{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}article,#answer:not(:empty){border:1px solid #dde3da;background:white;padding:22px;border-radius:18px;position:relative}article{display:flex;flex-direction:column;gap:14px;min-height:186px}article a{font-weight:600;text-decoration:none;line-height:1.35}article a:hover{text-decoration:underline}article small{padding-right:32px}article button{position:absolute;right:12px;top:12px;padding:3px 9px;font-size:19px}article .play{margin-top:auto;font:600 13px system-ui;color:#14654c}.play span{background:#eff5e3;padding:6px 11px;border-radius:8px;display:inline-block}#answer:not(:empty){margin-top:20px;border-left:5px solid #98bb48}h2{margin:7px 0;font:32px Georgia}p{margin:9px 0;max-width:78ch}aside{background:#f2f6e9;border-radius:10px;padding:13px;margin-top:12px}main{padding-bottom:44px}#more{display:block;margin:22px auto}[hidden]{display:none!important}@media(max-width:780px){#list{grid-template-columns:1fr 1fr}svg{display:none}header{padding:28px 5%}.actions b{width:100%}}@media(max-width:550px){#list{grid-template-columns:1fr}article{min-height:150px}nav{height:68px}strong{font-size:19px}form{gap:0}form button{padding:12px}input{padding:7px;font-size:15px}.row{gap:6px}.row button{padding:6px 10px}.actions{gap:6px}.actions button{padding:7px 11px}nav a{font-size:13px}}
-.response{white-space:pre-wrap;line-height:1.8;font-size:17px}.response a{font-weight:700;color:#13664f}.loading{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.5}}#answer{overflow-wrap:anywhere}#answer small{letter-spacing:1px}#answer h2{font-size:26px}.notice{font-size:12px;color:#dae8dd;margin-top:14px}#list article small{letter-spacing:.5px}</style>
+.response{white-space:pre-wrap;line-height:1.8;font-size:17px}.response a{font-weight:700;color:#13664f}.loading{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.5}}#answer{overflow-wrap:anywhere}#answer small{letter-spacing:1px}#answer h2{font-size:26px}.notice{font-size:12px;color:#dae8dd;margin-top:14px}#list article small{letter-spacing:.5px}
+main:has(#answer .loading) .wait-note {
+  display:inline-block;
+  margin:4px 0;
+  padding:4px 10px;
+  border-radius:10px;
+  background:#dffa8f17;
+  color:#dffa8f;
+  font-size:14px;
+  font-weight:700;
+}
+main:has(#answer .loading) .wait-note::before {
+  content:"";
+  display:inline-block;
+  width:7px;
+  height:7px;
+  margin-right:8px;
+  vertical-align:2px;
+  border-radius:50%;
+  background:currentColor;
+}
+@media (prefers-reduced-motion:no-preference) {
+  main:has(#answer .loading) .wait-note {animation:wait-in .35s ease-out}
+  main:has(#answer .loading) .wait-note::before {animation:wait-ring 1.8s ease-out infinite}
+}
+@keyframes wait-in {from{opacity:.45;transform:translateY(4px)}}
+@keyframes wait-ring {
+  from {box-shadow:0 0 0 0 #dffa8f88}
+  75%,to {box-shadow:0 0 0 6px #dffa8f00}
+}
+</style>
 <nav><strong><i>∞</i>Loopnotes</strong><a href="https://www.youtube.com/playlist?list=PLbJhGqY-mq47k_WLUtzVjmarUm1EuXPj2" target="_blank" rel="noopener">Full playlist ↗</a></nav>
 <main><header><small>DSA Revision &nbsp; / &nbsp; AI Tutor</small>
 <svg viewBox="0 0 300 180" fill="none" aria-hidden="true"><g stroke="#8bc1a8" stroke-width="2"><path d="M150 32L80 91L40 145M80 91L120 145M150 32L220 91L180 145M220 91L260 145"/><path stroke="#ddf78c" stroke-width="4" d="M150 32L220 91L180 145"/></g><g fill="#266456" stroke="#8bc1a8" stroke-width="2"><circle cx="80" cy="91" r="21"/><circle cx="40" cy="145" r="20"/><circle cx="120" cy="145" r="20"/><circle cx="260" cy="145" r="20"/></g><g fill="#def894"><circle cx="150" cy="32" r="23"/><circle cx="220" cy="91" r="21"/></g><circle fill="#ffaf79" cx="180" cy="145" r="21"/><g font-family="monospace" font-size="17" text-anchor="middle" fill="white"><text x="80" y="97">4</text><text x="40" y="151">2</text><text x="120" y="151">6</text><text x="260" y="151">14</text><g fill="#10473e"><text x="150" y="38">8</text><text x="220" y="97">12</text><text x="180" y="151">10</text></g></g></svg>
 <h1>Ask a question.<br><em>Find the lesson.</em></h1>
 <form><input aria-label="Ask a DSA question" placeholder="How does binary search work?" maxlength="250"><button>Ask AI ↗</button></form>
-<div class="row"><button>Two pointers</button><button>Sliding window</button><button>Binary search</button><button>BFS vs DFS</button></div><div class="notice">MiniLM retrieves lecture passages. Qwen generates the answer on the server. The first question may take a minute.</div></header>
+<div class="row"><button>Two pointers</button><button>Sliding window</button><button>Binary search</button><button>BFS vs DFS</button></div><div class="notice">MiniLM retrieves lecture passages. Qwen generates the answer on the server. <span class="wait-note">The first question may take a minute.</span></div></header>
 <section id="answer" aria-live="polite"></section><div class="actions"><b id="heading">Loading lessons…</b><button id="topics">Topics</button><button id="all">Playlist</button><button id="saved">Saved</button></div>
 <div id="list"></div><button id="more" hidden>Show more ↓</button></main>
 
