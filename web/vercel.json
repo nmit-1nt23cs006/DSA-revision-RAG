@@ -1,4 +1,4 @@
 {
  "buildCommand": "node prepare.mjs",
- "functions": {"api/ask.py": {"includeFiles":"{model,db}/**","maxDuration":60}}
+ "functions": {"api/ask.py": {"includeFiles":"{model,db}/**","maxDuration":90}}
 }
