@@ -1,3 +1,4 @@
 onnxruntime==1.22.1
 numpy==2.2.6
 tokenizers==0.21.4
+llama-cpp-python @ https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.19/llama_cpp_python-0.3.19-cp312-cp312-linux_x86_64.whl#sha256=ca1b372a3f5b30dcd0a73179a33b0f675adbb805bc64f6f656f208a71ff631d4
