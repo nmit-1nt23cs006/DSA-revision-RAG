@@ -119,7 +119,7 @@ class handler(BaseHTTPRequestHandler):
             result=answer(q,token)
         except HTTPError as e:
             print('Generation HTTP',e.code)
-            return self.send_json(503,{'error':'The AI gateway could not answer. Please try again.','status':e.code})
+            return self.send_json(503,{'error':'The AI gateway could not answer. Please try again.','status':e.code,'reason':json.loads(e.read()).get('error',{}).get('code','unknown')})
         except Exception as e:
             print('RAG error',type(e).__name__,str(e)[:100] if isinstance(e,RuntimeError) else '')
             return self.send_json(503,{'error':'Lecture retrieval or generation is temporarily unavailable.'})
