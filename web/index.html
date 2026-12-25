@@ -57,7 +57,7 @@ async function search(s){
   if(id!==version)return
   if(!res.ok)throw new Error(result.error||'Please try again.')
   answer.replaceChildren()
-  el(answer,'small',result.model?'AI answer  /  '+result.model:'Lecture search')
+  el(answer,'small',result.reviewed?'Revision notes · AI answer withheld':result.model?'AI answer  /  '+result.model:'Lecture search')
   el(answer,'h2',s)
   let p=el(answer,'p','','response')
   for(let part of result.answer.split(/(\[\d+\])/)){
