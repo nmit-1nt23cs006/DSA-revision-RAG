@@ -67,6 +67,16 @@ For Vercel, set the project root to `web/`. The [deployment configuration](web/v
 - Transcript availability and machine transcription errors affect retrieval. Timestamps point to the beginning of a passage.
 - Generated answers can be incorrect. The app labels revision notes separately when its BFS/DFS consistency check withholds a generated comparison.
 
+## Future upgrades
+
+### Qdrant vector database
+
+The backend currently loads embeddings from JSON files into memory and uses NumPy to compare each question with every indexed passage using cosine similarity.
+
+As the lecture library grows, we could move the embeddings, video IDs and timestamps into **Qdrant**. Qdrant could keep cosine similarity as the scoring metric while using an HNSW index to find likely matches without scanning every vector. This would also let us filter results by lecture and add new passages without rebuilding the bundled JSON files.
+
+Before switching, we would compare query latency and retrieval quality against the current exact search.
+
 ## Technical references
 
 [MiniLM](https://huggingface.co/Xenova/all-MiniLM-L6-v2) · [Qwen GGUF](https://huggingface.co/bartowski/Qwen2.5-1.5B-Instruct-GGUF) · [Original Qdrant and Groq design](https://github.com/nmit-1nt23cs006/DSA-revision-RAG/blob/774e3479d5ab738224fd1d72cfed750c932bd393/README.md)
