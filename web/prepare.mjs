@@ -10,3 +10,7 @@ for(const [path,file,sha] of [
  if(!res.ok||createHash('sha256').update(data).digest('hex')!==sha)throw Error('Model verification failed: '+path)
  await writeFile('model/'+file,data)
 }
+
+import {copyFile} from 'node:fs/promises'
+await mkdir('public',{recursive:true})
+for(const name of ['index.html','data.json'])await copyFile(name,'public/'+name)
